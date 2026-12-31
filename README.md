@@ -34,9 +34,11 @@ The grey entries are switched off at first. You can enable them in Home Assistan
 
 [![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Rai-Rai&repository=ha-delta-sol-plus-vbus-lan&category=integration)
 
-1. Use the button above. Or open HACS, choose **Custom repositories** in the menu with the three dots, and add
-   `https://github.com/Rai-Rai/ha-delta-sol-plus-vbus-lan` with the type **Integration**.
+1. Open HACS and search for "DeltaSol VBus", or use the button above.
 2. Download "DeltaSol VBus (Community)" and restart Home Assistant.
+
+If the search doesn't find it, open **Custom repositories** in the menu with the three dots and add
+`https://github.com/Rai-Rai/ha-delta-sol-plus-vbus-lan` with the type **Integration**.
 
 ### By hand
 
