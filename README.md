@@ -17,6 +17,17 @@ It talks directly to the adapter in your own network. No cloud and no extra prog
 Measured values arrive from the controller about every two seconds. Settings are read every
 five minutes. You can change this to 1 to 60 minutes with **Configure** on the integration's page.
 
+## Screenshots
+
+Home Assistant shows the names in your own language. These pictures come from a German system, where the stores
+are named "Brauchwasser" (hot water) and "Heizungspuffer" (heating buffer).
+
+| Controls (only if you allow changes) | Sensors | Diagnostics |
+|---|---|---|
+| ![Controls: maximum temperature of both stores and the priority](docs/images/controls.png) | ![Sensors: temperatures of both stores and the collector, output of both relays](docs/images/sensors.png) | ![Diagnostics: maximum temperatures, error code, operating hours, system number and priority](docs/images/diagnostics.png) |
+
+The grey entries are switched off at first. You can enable them in Home Assistant.
+
 ## Installation
 
 ### With HACS
