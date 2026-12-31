@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Verbindung zum RESOL VBus/LAN-Adapter. Bitte andere RESOL-Software vorher schließen. Die Prüfung dauert bis zu 30 Sekunden.",
+        "data": {
+          "host": "Adresse des Adapters",
+          "port": "Port",
+          "password": "Passwort des Adapters",
+          "store_1_name": "Name von Speicher 1",
+          "store_2_name": "Name von Speicher 2"
+        },
+        "data_description": {
+          "store_1_name": "Der Speicher mit Sensor 2. Seine Maximaltemperatur lässt sich auf höchstens 60 °C einstellen.",
+          "store_2_name": "Der Speicher mit Sensor 3. Seine Maximaltemperatur lässt sich auf höchstens 80 °C einstellen.",
+          "password": "Das Werkspasswort ist vbus."
+        }
+      },
+      "reconfigure": {
+        "description": "Verbindung zum RESOL VBus/LAN-Adapter. Bitte andere RESOL-Software vorher schließen. Die Prüfung dauert bis zu 30 Sekunden.",
+        "data": {
+          "host": "Adresse des Adapters",
+          "port": "Port",
+          "password": "Passwort des Adapters",
+          "store_1_name": "Name von Speicher 1",
+          "store_2_name": "Name von Speicher 2"
+        },
+        "data_description": {
+          "store_1_name": "Der Speicher mit Sensor 2. Seine Maximaltemperatur lässt sich auf höchstens 60 °C einstellen.",
+          "store_2_name": "Der Speicher mit Sensor 3. Seine Maximaltemperatur lässt sich auf höchstens 80 °C einstellen.",
+          "password": "Das Werkspasswort ist vbus."
+        }
+      },
+      "reauth_confirm": {
+        "description": "Der Adapter akzeptiert das Passwort nicht mehr.",
+        "data": {
+          "password": "Passwort des Adapters"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Adapter ist nicht erreichbar.",
+      "invalid_auth": "Der Adapter hat das Passwort abgelehnt.",
+      "no_controller": "Der Adapter funktioniert, aber auf dem Bus wurde kein DeltaSol BS Plus V2 gefunden."
+    },
+    "abort": {
+      "already_configured": "Dieser Adapter ist bereits eingerichtet.",
+      "reauth_successful": "Das Passwort wurde aktualisiert.",
+      "reconfigure_successful": "Die Einstellungen wurden aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "settings_interval": "Einstellungen lesen alle",
+          "allow_write": "Ändern von Einstellungen am Regler erlauben"
+        },
+        "data_description": {
+          "settings_interval": "Gilt für die Maximaltemperaturen, den Vorrang und die Temperaturdifferenzen. Messwerte wie Temperaturen kommen immer alle paar Sekunden an.",
+          "allow_write": "Aus: Die Integration liest nur. Ein: Die beiden Maximaltemperaturen und der Vorrang lassen sich aus Home Assistant ändern."
+        },
+        "title": "Optionen"
+      },
+      "confirm_write": {
+        "title": "Änderungen am Regler erlauben?",
+        "description": "**Warnung:** Mit dieser Option kann Home Assistant die Arbeitsweise deiner Heizungsanlage ändern. Jeder, der Home Assistant benutzen kann, und jede Automation kann dann ändern:\n\n- die Maximaltemperatur von {store_1} (4 bis 60 °C)\n- die Maximaltemperatur von {store_2} (4 bis 80 °C)\n- welcher Speicher zuerst geladen wird\n\nFalsche Werte können dazu führen, dass warmes Wasser fehlt oder so heiß wird, dass man sich verbrüht. Schon Wasser über 50 °C kann zu Verbrühungen führen, deshalb ist ein thermostatischer Mischer vor den Zapfstellen wichtig. In dauerhaft zu kühlem Wasser können sich Legionellen vermehren. Diese Integration ersetzt keine Sicherheitseinrichtung der Anlage.\n\nDies ist kein Produkt von RESOL, und die Nutzung erfolgt auf eigene Gefahr. Du kannst die Option hier jederzeit wieder ausschalten. Bereits geänderte Werte bleiben dann, wie sie sind.",
+        "data": {
+          "confirm": "Ich verstehe die Risiken und möchte Änderungen erlauben"
+        }
+      }
+    },
+    "error": {
+      "not_confirmed": "Setze den Haken, um Änderungen zu erlauben, oder schließe das Fenster, dann bleibt das Schreiben aus."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature_1": {
+        "name": "Kollektortemperatur"
+      },
+      "temperature_2": {
+        "name": "{store_1} Temperatur"
+      },
+      "temperature_3": {
+        "name": "{store_2} Temperatur"
+      },
+      "temperature_4": {
+        "name": "Sensor 4 Temperatur"
+      },
+      "relay_1_speed": {
+        "name": "Relais 1 Ausgang"
+      },
+      "relay_2_speed": {
+        "name": "Relais 2 Ausgang"
+      },
+      "relay_1_hours": {
+        "name": "Relais 1 Betriebsstunden"
+      },
+      "relay_2_hours": {
+        "name": "Relais 2 Betriebsstunden"
+      },
+      "heat_quantity": {
+        "name": "Wärmemenge"
+      },
+      "error_mask": {
+        "name": "Fehlercode"
+      },
+      "system": {
+        "name": "Systemnummer"
+      },
+      "switch_on_1": {
+        "name": "{store_1} Einschaltdifferenz"
+      },
+      "switch_off_1": {
+        "name": "{store_1} Ausschaltdifferenz"
+      },
+      "target_1": {
+        "name": "{store_1} Solldifferenz"
+      },
+      "switch_on_2": {
+        "name": "{store_2} Einschaltdifferenz"
+      },
+      "switch_off_2": {
+        "name": "{store_2} Ausschaltdifferenz"
+      },
+      "target_2": {
+        "name": "{store_2} Solldifferenz"
+      },
+      "min_speed_1": {
+        "name": "Mindestdrehzahl Pumpe"
+      },
+      "max_store_1": {
+        "name": "{store_1} Maximaltemperatur"
+      },
+      "max_store_2": {
+        "name": "{store_2} Maximaltemperatur"
+      },
+      "priority": {
+        "name": "Vorrang",
+        "state": {
+          "su1": "Speicher 1 zuerst (Su1)",
+          "su2": "Speicher 2 zuerst (Su2)",
+          "parallel": "0: beide Speicher gleichrangig",
+          "alternating_1": "1: Pendelladung, Speicher 1 zuerst",
+          "alternating_2": "2: Pendelladung, Speicher 2 zuerst"
+        }
+      }
+    },
+    "number": {
+      "max_store_1": {
+        "name": "{store_1} Maximaltemperatur"
+      },
+      "max_store_2": {
+        "name": "{store_2} Maximaltemperatur"
+      }
+    },
+    "select": {
+      "priority": {
+        "name": "Vorrang",
+        "state": {
+          "su1": "Speicher 1 zuerst (Su1)",
+          "su2": "Speicher 2 zuerst (Su2)",
+          "parallel": "0: beide Speicher gleichrangig",
+          "alternating_1": "1: Pendelladung, Speicher 1 zuerst",
+          "alternating_2": "2: Pendelladung, Speicher 2 zuerst"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "untested_system": {
+      "message": "Schreiben wird nur für System 5 unterstützt, weil es nur damit getestet wurde."
+    },
+    "value_not_allowed": {
+      "message": "Dieser Wert ist nicht erlaubt. Verwende ganze Grad innerhalb der Grenzen."
+    },
+    "too_many_writes": {
+      "message": "Zu viele Änderungen innerhalb einer Stunde. Die Grenze schützt den Speicher des Reglers."
+    },
+    "connection_lost": {
+      "message": "Die Verbindung zum Adapter ist abgebrochen. Prüfe den Wert, bevor du es noch einmal versuchst."
+    },
+    "write_failed": {
+      "message": "Der Regler hat die Änderung nicht bestätigt ({reason}). Prüfe den Wert, bevor du es noch einmal versuchst."
+    },
+    "writing_disabled": {
+      "message": "Das Ändern von Einstellungen ist ausgeschaltet. Du kannst es über „Konfigurieren“ auf der Seite der Integration erlauben."
+    }
+  }
+}

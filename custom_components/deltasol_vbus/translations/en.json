@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Connect to the RESOL VBus/LAN adapter. Close other RESOL software first. The check takes up to 30 seconds.",
+        "data": {
+          "host": "Adapter address",
+          "port": "Port",
+          "password": "Adapter password",
+          "store_1_name": "Name of store 1",
+          "store_2_name": "Name of store 2"
+        },
+        "data_description": {
+          "store_1_name": "The tank with sensor 2. Its maximum temperature can be set to 60 °C at most.",
+          "store_2_name": "The tank with sensor 3. Its maximum temperature can be set to 80 °C at most.",
+          "password": "The factory password is vbus."
+        }
+      },
+      "reconfigure": {
+        "description": "Connect to the RESOL VBus/LAN adapter. Close other RESOL software first. The check takes up to 30 seconds.",
+        "data": {
+          "host": "Adapter address",
+          "port": "Port",
+          "password": "Adapter password",
+          "store_1_name": "Name of store 1",
+          "store_2_name": "Name of store 2"
+        },
+        "data_description": {
+          "store_1_name": "The tank with sensor 2. Its maximum temperature can be set to 60 °C at most.",
+          "store_2_name": "The tank with sensor 3. Its maximum temperature can be set to 80 °C at most.",
+          "password": "The factory password is vbus."
+        }
+      },
+      "reauth_confirm": {
+        "description": "The adapter no longer accepts the password.",
+        "data": {
+          "password": "Adapter password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The adapter cannot be reached.",
+      "invalid_auth": "The adapter refused the password.",
+      "no_controller": "The adapter works, but no DeltaSol BS Plus V2 was heard on the bus."
+    },
+    "abort": {
+      "already_configured": "This adapter is already set up.",
+      "reauth_successful": "The password was updated.",
+      "reconfigure_successful": "The settings were updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "settings_interval": "Read settings every",
+          "allow_write": "Allow changing settings on the controller"
+        },
+        "data_description": {
+          "settings_interval": "Applies to the maximum temperatures, the priority and the temperature differences. Measured values such as temperatures always arrive every few seconds.",
+          "allow_write": "Off: the integration only reads. On: the two maximum temperatures and the priority can be changed from Home Assistant."
+        },
+        "title": "Options"
+      },
+      "confirm_write": {
+        "title": "Allow changes to the controller?",
+        "description": "**Warning:** with this option, Home Assistant can change how your heating system works. Everyone who can use Home Assistant, and every automation, can then change:\n\n- the maximum temperature of {store_1} (4 to 60 °C)\n- the maximum temperature of {store_2} (4 to 80 °C)\n- which store is filled first\n\nWrong values can leave you without hot water or make it hot enough to scald. Water above 50 °C can already scald, so a thermostatic mixing valve at the taps is important. Water that stays too cool can let legionella grow. This integration does not replace any safety device of the system.\n\nThis is not a RESOL product, and you use it at your own risk. You can switch it off here at any time. Values that were already changed stay as they are.",
+        "data": {
+          "confirm": "I understand the risks and want to allow changes"
+        }
+      }
+    },
+    "error": {
+      "not_confirmed": "Tick the box to allow changes, or close this window to leave writing off."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature_1": {
+        "name": "Collector temperature"
+      },
+      "temperature_2": {
+        "name": "{store_1} temperature"
+      },
+      "temperature_3": {
+        "name": "{store_2} temperature"
+      },
+      "temperature_4": {
+        "name": "Sensor 4 temperature"
+      },
+      "relay_1_speed": {
+        "name": "Relay 1 output"
+      },
+      "relay_2_speed": {
+        "name": "Relay 2 output"
+      },
+      "relay_1_hours": {
+        "name": "Relay 1 operating hours"
+      },
+      "relay_2_hours": {
+        "name": "Relay 2 operating hours"
+      },
+      "heat_quantity": {
+        "name": "Heat quantity"
+      },
+      "error_mask": {
+        "name": "Error code"
+      },
+      "system": {
+        "name": "System number"
+      },
+      "switch_on_1": {
+        "name": "{store_1} switch-on difference"
+      },
+      "switch_off_1": {
+        "name": "{store_1} switch-off difference"
+      },
+      "target_1": {
+        "name": "{store_1} target difference"
+      },
+      "switch_on_2": {
+        "name": "{store_2} switch-on difference"
+      },
+      "switch_off_2": {
+        "name": "{store_2} switch-off difference"
+      },
+      "target_2": {
+        "name": "{store_2} target difference"
+      },
+      "min_speed_1": {
+        "name": "Minimum pump speed"
+      },
+      "max_store_1": {
+        "name": "{store_1} maximum temperature"
+      },
+      "max_store_2": {
+        "name": "{store_2} maximum temperature"
+      },
+      "priority": {
+        "name": "Loading priority",
+        "state": {
+          "su1": "Store 1 first (Su1)",
+          "su2": "Store 2 first (Su2)",
+          "parallel": "0: both stores alike",
+          "alternating_1": "1: alternating, store 1 first",
+          "alternating_2": "2: alternating, store 2 first"
+        }
+      }
+    },
+    "number": {
+      "max_store_1": {
+        "name": "{store_1} maximum temperature"
+      },
+      "max_store_2": {
+        "name": "{store_2} maximum temperature"
+      }
+    },
+    "select": {
+      "priority": {
+        "name": "Loading priority",
+        "state": {
+          "su1": "Store 1 first (Su1)",
+          "su2": "Store 2 first (Su2)",
+          "parallel": "0: both stores alike",
+          "alternating_1": "1: alternating, store 1 first",
+          "alternating_2": "2: alternating, store 2 first"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "untested_system": {
+      "message": "Writing is only supported for system 5, which is the one it was tested with."
+    },
+    "value_not_allowed": {
+      "message": "This value is not allowed. Use whole degrees within the limits."
+    },
+    "too_many_writes": {
+      "message": "Too many changes within an hour. The limit protects the memory of the controller."
+    },
+    "connection_lost": {
+      "message": "The connection to the adapter was lost. Check the value before you try again."
+    },
+    "write_failed": {
+      "message": "The controller did not confirm the change ({reason}). Check the value before you try again."
+    },
+    "writing_disabled": {
+      "message": "Changing settings is switched off. You can allow it with Configure on the page of the integration."
+    }
+  }
+}

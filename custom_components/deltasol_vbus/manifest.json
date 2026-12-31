@@ -1,0 +1,12 @@
+{
+  "domain": "deltasol_vbus",
+  "name": "DeltaSol VBus (Community)",
+  "codeowners": ["@Rai-Rai"],
+  "config_flow": true,
+  "documentation": "https://github.com/Rai-Rai/ha-delta-sol-plus-vbus-lan",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Rai-Rai/ha-delta-sol-plus-vbus-lan/issues",
+  "requirements": [],
+  "version": "0.5.1"
+}

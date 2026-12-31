@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local test scripts with recordings from the own heating system
+/tools/
+*.bin
+*.zip
+vbus_*.txt
+
+/.idea/
